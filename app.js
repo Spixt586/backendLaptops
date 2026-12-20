@@ -35,6 +35,7 @@ APP.use("/laptops", (req, res, next)=>{
 APP.get("/laptops", (req,res)=>{
   req.body = LAPTOPS
   res.json(LAPTOPS);
+  console.log(req.body);
 })
 
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
