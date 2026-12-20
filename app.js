@@ -23,6 +23,11 @@ const LAPTOPS = [
   { id: 18, marca: "Microsoft", procesador: "Snapdragon X Elite", memoria: "16 GB LPDDR5X", disco: "512 GB SSD" }
 ];
 
+APP.get("/laptops", (req,res)=>{
+  res.json(LAPTOPS);
+  console.log(req.body);
+})
+
 APP.use(EXPRESS.json());
 
 APP.listen(PUERTO), ()=> {console.log("Servidor listo en el puerto: " + PUERTO)}
