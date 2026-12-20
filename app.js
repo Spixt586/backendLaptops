@@ -44,4 +44,18 @@ APP.post("/laptops", (req,res)=>{
   console.log(req.body);
 })
 
+APP.get("/laptops/:id", (req,res)=>{
+  const ID = Number(req.params.id);
+  let laptop = null;
+  for(let i = 0; i < LAPTOPS.length; i++){
+    if(LAPTOPS[i].id === ID){
+      laptop = LAPTOPS[i];
+      break;
+    }
+  }
+ req.body = laptop;
+ console.log(req.body);
+ res.json(laptop);
+});
+
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
