@@ -59,23 +59,4 @@ APP.get("/laptops/:id", (req,res)=>{
  res.json(laptop);
 });
 
-APP.get("/laptops2/:id", (req,res)=>{
-  const ID = Number(req.params.id);
-  let laptop = null;
-  for(let i = 0; i < LAPTOPS.length; i++){
-    if(LAPTOPS[i].id === ID){
-      laptop = LAPTOPS[i];
-      break;
-    }
-  }
- req.body = laptop;
- console.log(req.body);
- res.json(laptop);
-});
-
-APP.put("/laptops/:id", (req,res) =>{
-  const id = req.params.id;
-  console.log("")
-})
-
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
