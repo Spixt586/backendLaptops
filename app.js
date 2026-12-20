@@ -38,4 +38,10 @@ APP.get("/laptops", (req,res)=>{
   console.log(req.body);
 })
 
+APP.post("/laptops", (req,res)=>{
+  req.body.id = 99;
+  res.send(req.body);
+  console.log(req.body);
+})
+
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
