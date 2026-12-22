@@ -91,7 +91,9 @@ APP.delete("/laptops/:id", (req, res)=>{
       break;
     }
   }
-  res.json(laptops)
+  res.json(laptops);
+  console.log("Laptop eliminada: ");
+  console.log(laptops);
 });
 
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
