@@ -78,4 +78,20 @@ APP.put("/laptops/:id", (req,res)=>{
 console.log("Laptop editada", laptop);
 res.send(laptop)
 });
+
+APP.delete("/laptops/:id", (req, res)=>{
+  const ID = Number(req.params.id);
+
+  let laptops = null;
+
+  for(let i = 0; i < LAPTOPS.length; i++){
+    if(LAPTOPS[i].id === ID){
+      laptops = LAPTOPS[i];
+      LAPTOPS.splice(i,1);
+      break;
+    }
+  }
+  res.json(laptops)
+});
+
 APP.listen(PUERTO, ()=> {console.log("Servidor listo en el puerto: " + PUERTO)});
